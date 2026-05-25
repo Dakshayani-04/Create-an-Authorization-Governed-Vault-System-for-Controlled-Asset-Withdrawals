@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  blockchain:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: npx hardhat node --hostname 0.0.0.0 --port 8545
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - blockchain
+    environment:
+      RPC_URL: http://blockchain:8545
+    volumes:
+      - ./deployments:/app/deployments
